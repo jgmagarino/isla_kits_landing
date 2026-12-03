@@ -1,6 +1,6 @@
 ---
-import { Coffee } from 'lucide-astro';
-import { TRANSFERMOVIL_URL } from '../config';
+import { Coffee, Copy, X } from 'lucide-astro';
+import { TRANSFERMOVIL_CARD, TRANSFERMOVIL_PHONE, TRANSFERMOVIL_QR_SRC } from '../config';
 ---
 
 <section id="apoya-el-proyecto" class="scroll-mt-8 pb-24 sm:pb-32">
@@ -31,15 +31,18 @@ import { TRANSFERMOVIL_URL } from '../config';
 				</div>
 
 				<div class="flex flex-col items-start gap-2.5 lg:items-end">
-					<a
-						href={TRANSFERMOVIL_URL}
-						title="Abrir Transfermóvil"
-						aria-label="Apóyame: abrir una transferencia en Transfermóvil"
-						class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-brand-dark transition duration-300 hover:-translate-y-0.5 hover:bg-[#f2c600] hover:shadow-lg hover:shadow-primary/40"
+					<button
+						type="button"
+						data-open-support
+						aria-haspopup="dialog"
+						aria-controls="support-dialog"
+						title="Apoyar con Transfermóvil"
+						aria-label="Apóyame: abrir los datos para una transferencia por Transfermóvil"
+						class="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-brand-dark transition duration-300 hover:-translate-y-0.5 hover:bg-[#f2c600] hover:shadow-lg hover:shadow-primary/40"
 					>
 						<Coffee class="size-5" stroke-width={2.2} aria-hidden="true" />
 						Apóyame
-					</a>
+					</button>
 					<p class="max-w-56 text-xs leading-5 text-muted lg:text-right">
 						Tírame el salve con una transferencia por Transfermóvil
 					</p>
@@ -48,3 +51,114 @@ import { TRANSFERMOVIL_URL } from '../config';
 		</div>
 	</div>
 </section>
+
+<dialog
+	id="support-dialog"
+	aria-labelledby="support-dialog-title"
+	class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-brand-dark/10 bg-surface p-0 text-brand-dark shadow-soft backdrop:bg-brand-dark/60 backdrop:backdrop-blur-sm"
+>
+	<div class="relative p-6 sm:p-7">
+		<button
+			type="button"
+			data-close-support
+			aria-label="Cerrar"
+			class="absolute right-4 top-4 grid size-9 cursor-pointer place-items-center rounded-full bg-background text-muted transition hover:bg-slate-200 hover:text-brand-dark"
+		>
+			<X class="size-4" stroke-width={2.2} aria-hidden="true" />
+		</button>
+
+		<div class="flex items-start gap-3 pr-10">
+			<span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary text-brand-dark">
+				<Coffee class="size-5" stroke-width={2.2} aria-hidden="true" />
+			</span>
+			<div>
+				<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-light">
+					Apoyar el proyecto
+				</p>
+				<h2 id="support-dialog-title" class="mt-1 text-xl font-bold tracking-tight text-brand-dark">
+					Transferencia por Transfermóvil
+				</h2>
+			</div>
+		</div>
+
+		<p class="mt-4 text-sm leading-6 text-muted">
+			Copia mi tarjeta y pégala en Transfermóvil.
+		</p>
+
+		<div class="mt-5 rounded-2xl border border-brand-dark/10 bg-background p-4">
+			<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-light">Mi tarjeta</p>
+			<p class="mt-1 break-all font-heading text-xl font-bold tracking-wide text-brand-dark">
+				{TRANSFERMOVIL_CARD}
+			</p>
+			<button
+				type="button"
+				data-copy-card={TRANSFERMOVIL_CARD}
+				class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-brand-dark transition hover:-translate-y-0.5 hover:bg-[#f2c600]"
+			>
+				<Copy class="size-4" stroke-width={2.2} aria-hidden="true" />
+				Copiar tarjeta
+			</button>
+			<p data-copy-status class="mt-2 text-xs text-muted" role="status" aria-live="polite"></p>
+		</div>
+
+		<div class="mt-4 flex items-start gap-4 rounded-2xl border border-brand-dark/10 bg-white p-4">
+			<img
+				src={TRANSFERMOVIL_QR_SRC}
+				alt="Código QR de Transfermóvil para enviar un apoyo a IslaKits"
+				width="96"
+				height="96"
+				class="size-24 shrink-0 rounded-xl bg-white p-1"
+				loading="lazy"
+			/>
+			<div>
+				<p class="text-sm font-semibold text-brand-dark">O escanea el QR</p>
+				<p class="mt-1 text-xs leading-5 text-muted">
+					Ábrelo desde Transfermóvil. También puedes transferir al móvil
+					<span class="font-semibold text-brand-dark">{TRANSFERMOVIL_PHONE}</span>.
+				</p>
+			</div>
+		</div>
+
+		<p class="mt-4 text-xs leading-5 text-muted">
+			Verifica siempre la tarjeta antes de confirmar. Este QR es de Transfermóvil, no de VotoMóvil.
+		</p>
+	</div>
+</dialog>
+
+<script is:inline>
+	const supportDialog = document.querySelector('#support-dialog');
+	const openSupport = document.querySelector('[data-open-support]');
+	const closeSupport = document.querySelector('[data-close-support]');
+	const copyCard = document.querySelector('[data-copy-card]');
+	const copyStatus = document.querySelector('[data-copy-status]');
+
+	if (supportDialog && openSupport) {
+		openSupport.addEventListener('click', () => supportDialog.showModal());
+		supportDialog.addEventListener('click', (event) => {
+			if (event.target === supportDialog) {
+				supportDialog.close();
+			}
+		});
+	}
+
+	if (supportDialog && closeSupport) {
+		closeSupport.addEventListener('click', () => supportDialog.close());
+	}
+
+	if (copyCard && copyStatus) {
+		copyCard.addEventListener('click', async () => {
+			const card = copyCard.getAttribute('data-copy-card');
+
+			if (!card) {
+				return;
+			}
+
+			try {
+				await navigator.clipboard.writeText(card);
+				copyStatus.textContent = 'Tarjeta copiada. Pégala en Transfermóvil.';
+			} catch {
+				copyStatus.textContent = 'No se pudo copiar. Selecciona el número manualmente.';
+			}
+		});
+	}
+</script>
