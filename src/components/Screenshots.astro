@@ -1,0 +1,156 @@
+---
+import { CalendarClock, Download, MoveHorizontal, Smartphone, Sun } from 'lucide-astro';
+import { DOWNLOAD_URL } from '../config';
+import ScreenshotCard from './ScreenshotCard.astro';
+
+const principales = [
+	{
+		image: 'Bandeja principal.png',
+		title: 'Bandeja principal',
+		text: 'Aquí ves los próximos mantenimientos ordenados por urgencia. Toca una tarjeta para abrir el mantenimiento y revisar sus opciones.',
+		icon: 'inbox' as const,
+	},
+	{
+		image: 'Bandeja de clientes.png',
+		title: 'Clientes',
+		text: 'Esta es tu lista de clientes activos. Pulsa el botón “+” para crear uno nuevo y toca un cliente para ver sus kits y datos.',
+		icon: 'users' as const,
+	},
+	{
+		image: 'Detalles kit.png',
+		title: 'Detalles del kit',
+		text: 'En el kit puedes ver y editar sus datos, usar el GPS para autocompletar las coordenadas y tocar el mapa para abrir la ubicación.',
+		icon: 'wrench' as const,
+	},
+];
+
+const secundarias = [
+	{
+		image: 'Configuracion.png',
+		title: 'Configuración',
+		text: 'En Ajustes gestionas marcas, revisas archivados y haces copias de seguridad o restauraciones de la base de datos.',
+		icon: 'settings' as const,
+	},
+	{
+		image: 'Marcas detalles.png',
+		title: 'Marcas',
+		text: 'Aquí se muestran las marcas que hayas registrado. Puedes filtrarlas por tipo y usarlas al crear o editar tus kits.',
+		icon: 'tags' as const,
+	},
+];
+
+const opciones = ['Reprogramar', 'Cancelar', 'Completar', 'OMSAnd', 'SMS', 'WhatsApp'];
+const capturaOpciones = encodeURI('/capturas/Mantenimiento y opciones.png');
+---
+
+<section id="capturas" class="relative pb-24 sm:pb-32">
+	<div class="mx-auto max-w-6xl px-6 lg:px-8">
+		<div class="mx-auto max-w-2xl text-center">
+			<span
+				class="inline-flex items-center gap-2 rounded-full bg-brand-light/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-light"
+			>
+				<Smartphone class="size-4" stroke-width={2.5} aria-hidden="true" />
+				La app
+			</span>
+			<h2 class="mt-5 text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">Capturas</h2>
+			<p class="mt-4 text-base leading-7 text-muted sm:text-lg">
+				Así se ve el trabajo diario de un mantenedor, ordenado y bajo control.
+			</p>
+			<p class="mt-5 flex items-center justify-center gap-2 text-xs font-medium text-muted md:hidden">
+				<MoveHorizontal class="size-4 text-brand-light" aria-hidden="true" />
+				Desliza para explorar las capturas
+			</p>
+		</div>
+
+		<div class="mt-12 space-y-6">
+			<div
+				class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+			>
+				{principales.map((captura) => <ScreenshotCard {...captura} />)}
+			</div>
+
+			<article class="overflow-hidden rounded-2xl border border-brand-dark/[0.05] bg-surface shadow-card">
+				<div class="grid items-center gap-6 p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+					<div class="order-2 px-1 sm:px-2 lg:order-1">
+						<span
+							class="inline-flex items-center gap-2 rounded-full bg-primary/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark"
+						>
+							<CalendarClock class="size-4" stroke-width={2.2} aria-hidden="true" />
+							Acciones en un toque
+						</span>
+						<h3 class="mt-4 font-heading text-2xl font-bold tracking-tight text-brand-dark sm:text-3xl">
+							Mantenimiento y opciones
+						</h3>
+						<p class="mt-3 text-base leading-7 text-muted">
+							Desde cada mantenimiento puedes reprogramar, cancelar, completar, abrir OMSAnd y contactar
+							al cliente por SMS o WhatsApp.
+						</p>
+						<ul class="mt-5 flex flex-wrap gap-2">
+							{
+								opciones.map((opcion) => (
+									<li class="rounded-full bg-background px-3 py-1.5 text-xs font-medium text-brand-dark ring-1 ring-brand-dark/[0.06]">
+										{opcion}
+									</li>
+								))
+							}
+						</ul>
+					</div>
+
+					<a
+						href={capturaOpciones}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="order-1 block rounded-2xl bg-gradient-to-br from-primary/25 via-background to-brand-light/10 p-4 sm:p-6 lg:order-2"
+						aria-label="Abrir captura completa: Mantenimiento y opciones"
+					>
+						<img
+							src={capturaOpciones}
+							alt="Captura de las opciones de un mantenimiento en IslaKits"
+							width="413"
+							height="224"
+							loading="lazy"
+							decoding="async"
+							class="w-full rounded-xl border border-brand-dark/[0.06] shadow-sm transition duration-300 hover:scale-[1.01]"
+						/>
+					</a>
+				</div>
+			</article>
+
+			<div
+				class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+			>
+				{secundarias.map((captura) => <ScreenshotCard {...captura} />)}
+
+				<article
+					class="relative flex w-[78vw] max-w-sm shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl bg-brand-dark p-7 shadow-soft md:w-auto md:max-w-none md:shrink"
+				>
+					<div aria-hidden="true" class="pointer-events-none absolute inset-0">
+						<div class="absolute -right-16 -top-16 size-56 rounded-full border-[2rem] border-primary/15"></div>
+						<div class="absolute -bottom-20 -left-16 size-52 rounded-full bg-brand-light/25 blur-3xl"></div>
+					</div>
+
+					<div class="relative">
+						<span class="grid size-11 place-items-center rounded-2xl bg-primary text-brand-dark">
+							<Sun class="size-5" stroke-width={2.5} aria-hidden="true" />
+						</span>
+						<h3 class="mt-5 font-heading text-2xl font-bold tracking-tight text-white">
+							Lleva tus kits al día
+						</h3>
+						<p class="mt-2.5 text-sm leading-6 text-slate-300">
+							Registra clientes, componentes y mantenimientos desde una sola app. Gratis para siempre.
+						</p>
+					</div>
+
+					<a
+						href={DOWNLOAD_URL}
+						download
+						class="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-heading text-sm font-semibold text-brand-dark transition duration-300 hover:-translate-y-0.5 hover:bg-[#f2c600]"
+					>
+						<Download class="size-4" stroke-width={2.5} aria-hidden="true" />
+						Descargar APK
+					</a>
+				</article>
+			</div>
+		</div>
+	</div>
+</section>

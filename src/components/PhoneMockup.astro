@@ -1,0 +1,59 @@
+---
+import { CalendarCheck, Sun } from 'lucide-astro';
+
+const captura = encodeURI('/capturas/Bandeja principal.png');
+---
+
+<div class="relative isolate mx-auto w-full max-w-[23rem]" aria-hidden="true">
+	<div
+		class="absolute left-1/2 top-1/2 -z-10 size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3rem] border-primary/10"
+	>
+	</div>
+	<div
+		class="absolute left-1/2 top-1/2 -z-20 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
+	>
+	</div>
+
+	<div class="animate-float relative mx-auto w-[18.5rem] sm:w-[19.5rem]">
+		<div
+			class="relative overflow-hidden rounded-[3rem] border-[0.55rem] border-brand-dark bg-brand-dark shadow-[0_45px_90px_-30px_rgba(15,42,92,0.55)]"
+		>
+			<div class="relative h-[35.5rem] overflow-hidden rounded-[2.45rem] bg-background">
+				<img
+					src={captura}
+					alt=""
+					width="413"
+					height="840"
+					loading="eager"
+					fetchpriority="high"
+					decoding="async"
+					class="h-full w-full object-cover"
+				/>
+			</div>
+		</div>
+	</div>
+
+	<div
+		class="absolute -right-2 top-24 hidden items-center gap-2.5 rounded-2xl border border-brand-dark/[0.06] bg-white px-4 py-3 shadow-card sm:flex"
+	>
+		<span class="grid size-8 place-items-center rounded-full bg-success/10 text-success">
+			<CalendarCheck class="size-4" stroke-width={2.5} />
+		</span>
+		<div>
+			<p class="text-[11px] font-semibold text-brand-dark">Mantenimiento</p>
+			<p class="text-[10px] text-muted">Programado con éxito</p>
+		</div>
+	</div>
+
+	<div
+		class="absolute -left-2 bottom-20 hidden items-center gap-2.5 rounded-2xl border border-brand-dark/[0.06] bg-white px-4 py-3 shadow-card sm:flex"
+	>
+		<span class="grid size-8 place-items-center rounded-full bg-primary text-brand-dark">
+			<Sun class="size-4" stroke-width={2.5} />
+		</span>
+		<div>
+			<p class="text-[11px] font-semibold text-brand-dark">Kit registrado</p>
+			<p class="text-[10px] text-muted">Paneles, inversor y baterías</p>
+		</div>
+	</div>
+</div>

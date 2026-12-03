@@ -1,0 +1,77 @@
+---
+import { CalendarCheck, Package, Sun, Users, Wrench } from 'lucide-astro';
+
+const features = [
+	{
+		icon: Users,
+		title: 'Clientes',
+		text: 'Cada cliente, registrado y siempre a mano.',
+	},
+	{
+		icon: Package,
+		title: 'Kits',
+		text: 'El contenido de cada kit, ordenado a detalle.',
+	},
+	{
+		icon: Wrench,
+		title: 'Componentes',
+		text: 'Paneles, inversores y baterías sin perder de vista.',
+	},
+	{
+		icon: CalendarCheck,
+		title: 'Mantenimientos',
+		text: 'Recordatorios para tus visitas programadas.',
+	},
+];
+---
+
+<section id="historia" class="relative pb-24 sm:pb-32">
+	<div class="mx-auto max-w-6xl px-6 lg:px-8">
+		<div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+			<div>
+				<span
+					class="inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark"
+				>
+					<Sun class="size-4 text-brand-dark" stroke-width={2.5} aria-hidden="true" />
+					Nuestra esencia
+				</span>
+				<h2 class="mt-5 text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">Nuestra Historia</h2>
+				<p class="mt-6 text-lg leading-8 text-muted">
+					IslaKits surge como una necesidad de organizar el trabajo de los mantenedores de kits solares,
+					dando la posibilidad de registrar cada cliente con sus kits, el contenido de estos a detalle
+					(Paneles, Inversores, Baterías) y sirviendo como recordatorio para mantenimientos programados.
+				</p>
+				<div class="mt-8 flex flex-wrap gap-2.5">
+					<span class="rounded-full border border-primary/40 bg-surface px-4 py-2 text-sm font-medium text-brand-dark">
+						Paneles
+					</span>
+					<span class="rounded-full border border-brand-light/20 bg-surface px-4 py-2 text-sm font-medium text-brand-dark">
+						Inversores
+					</span>
+					<span class="rounded-full border border-success/30 bg-surface px-4 py-2 text-sm font-medium text-brand-dark">
+						Baterías
+					</span>
+				</div>
+			</div>
+
+			<div class="grid gap-4 sm:grid-cols-2">
+				{
+					features.map((feature, index) => (
+						<div
+							class:list={[
+								'rounded-2xl border border-brand-dark/[0.05] bg-surface p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft',
+								index % 2 === 1 && 'sm:translate-y-6',
+							]}
+						>
+							<span class="grid size-11 place-items-center rounded-xl bg-brand-light/10 text-brand-light">
+								<feature.icon class="size-5" stroke-width={2.2} aria-hidden="true" />
+							</span>
+							<h3 class="mt-4 font-heading text-base font-semibold text-brand-dark">{feature.title}</h3>
+							<p class="mt-1.5 text-sm leading-6 text-muted">{feature.text}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

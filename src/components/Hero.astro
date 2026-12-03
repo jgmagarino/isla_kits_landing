@@ -1,0 +1,82 @@
+---
+import { ChevronDown, Download, ShieldCheck, Smartphone, Sparkles, Sun } from 'lucide-astro';
+import { DOWNLOAD_URL } from '../config';
+import PhoneMockup from './PhoneMockup.astro';
+---
+
+<section id="inicio" class="relative isolate overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-32">
+	<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+		<div class="absolute -right-40 -top-48 size-[36rem] rounded-full bg-primary/20 blur-3xl"></div>
+		<div class="absolute -left-48 top-1/3 size-[28rem] rounded-full bg-brand-light/10 blur-3xl"></div>
+	</div>
+
+	<div class="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
+		<div class="max-w-xl">
+			<p
+				class="inline-flex items-center gap-2 rounded-full border border-brand-dark/[0.06] bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark shadow-sm"
+			>
+				<Sun class="size-4 text-primary" stroke-width={2.5} aria-hidden="true" />
+				Trabajo solar, en orden
+			</p>
+
+			<h1
+				class="mt-6 font-heading text-[2.75rem] font-extrabold leading-[1.05] tracking-tight text-brand-dark sm:text-6xl lg:text-[4.4rem]"
+			>
+				Organiza tus
+				<span class="relative inline-block isolate text-brand-light">
+					kits solares
+					<span
+						aria-hidden="true"
+						class="absolute inset-x-1 bottom-1 -z-10 h-3 rounded-full bg-primary/60 sm:bottom-2 sm:h-4"
+					></span>
+				</span>
+			</h1>
+
+			<p class="mt-6 text-lg leading-8 text-muted sm:text-xl">
+				La herramienta definitiva para mantenedores
+			</p>
+
+			<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+				<a
+					id="descarga"
+					href={DOWNLOAD_URL}
+					download
+					class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 font-heading text-base font-semibold text-brand-dark shadow-[0_18px_40px_-16px_rgba(255,209,0,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f2c600] hover:shadow-[0_24px_50px_-18px_rgba(255,209,0,0.95)] sm:text-lg"
+				>
+					<Download
+						class="size-5 transition-transform duration-300 group-hover:translate-y-0.5"
+						stroke-width={2.5}
+						aria-hidden="true"
+					/>
+					Descargar APK
+				</a>
+				<a
+					href="#capturas"
+					class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-semibold text-brand-dark transition hover:bg-surface hover:shadow-sm"
+				>
+					Ver capturas
+					<ChevronDown class="size-4" stroke-width={2.5} aria-hidden="true" />
+				</a>
+			</div>
+
+			<ul class="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted">
+				<li class="inline-flex items-center gap-2">
+					<ShieldCheck class="size-4 text-brand-light" aria-hidden="true" />
+					Gratis para siempre
+				</li>
+				<li class="inline-flex items-center gap-2">
+					<Smartphone class="size-4 text-brand-light" aria-hidden="true" />
+					Directo para Android
+				</li>
+				<li class="inline-flex items-center gap-2">
+					<Sparkles class="size-4 text-brand-light" aria-hidden="true" />
+					Sin suscripciones
+				</li>
+			</ul>
+		</div>
+
+		<div class="relative">
+			<PhoneMockup />
+		</div>
+	</div>
+</section>

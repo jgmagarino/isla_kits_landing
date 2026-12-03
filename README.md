@@ -1,43 +1,63 @@
-# Astro Starter Kit: Minimal
+# IslaKits Landing
+
+Landing page oficial de **IslaKits**, una aplicación móvil para mantenedores de kits solares. Presenta las funciones de la app, muestra capturas reales de la interfaz y ofrece la descarga directa del APK para Android.
+
+## Características
+
+- Diseño responsive con estética Material 3.
+- Paleta de colores y tipografías de marca (Poppins para títulos, Inter para texto) configuradas con Tailwind CSS v4.
+- Hero con una captura real de la aplicación dentro de un mockup de teléfono.
+- Galería de capturas con descripciones y enlace a cada imagen completa.
+- Secciones de historia, filosofía del proyecto y contacto directo por WhatsApp.
+- Iconografía con `lucide-astro`.
+
+## Stack
+
+- [Astro](https://astro.build/) 7
+- Tailwind CSS 4 mediante `@tailwindcss/vite`
+- TypeScript
+- lucide-astro
+
+## Desarrollo
+
+Requiere Node.js `>= 22.23.4`.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+El servidor de desarrollo se inicia en `http://localhost:4321`.
 
-## 🚀 Project Structure
+Para generar y previsualizar la versión de producción:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+npm run build
+npm run preview
+```
+
+El resultado del build se genera en `dist/`.
+
+## Estructura
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/
+  capturas/          Capturas reales de la aplicación
+  favicon.svg        Icono del sitio
+src/
+  components/        Componentes de la landing
+  pages/index.astro  Página principal
+  styles/global.css  Tema de Tailwind: colores, fuentes y animaciones
+  config.ts          URL de descarga y datos de contacto
+astro.config.mjs     Configuración de Astro y Tailwind
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Configuración
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **Descarga del APK:** `DOWNLOAD_URL` en `src/config.ts`. Actualmente apunta a `/isla-kits.apk`; coloca el APK en `public/` con ese nombre o actualiza la constante con la URL definitiva.
+- **Contacto:** `WHATSAPP_URL` y `WHATSAPP_LABEL` en `src/config.ts`.
+- **Marca:** la paleta y las fuentes se definen con `@theme` en `src/styles/global.css`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Repositorio
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[https://github.com/jgmagarino/isla_kits_landing](https://github.com/jgmagarino/isla_kits_landing)
