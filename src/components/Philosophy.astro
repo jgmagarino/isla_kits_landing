@@ -1,5 +1,6 @@
 ---
 import { Coffee } from 'lucide-astro';
+import { TRANSFERMOVIL_URL } from '../config';
 ---
 
 <section id="apoya-el-proyecto" class="scroll-mt-8 pb-24 sm:pb-32">
@@ -29,13 +30,20 @@ import { Coffee } from 'lucide-astro';
 					</p>
 				</div>
 
-				<a
-					href="#contacto"
-					class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-brand-dark transition duration-300 hover:-translate-y-0.5 hover:bg-[#f2c600] hover:shadow-lg hover:shadow-primary/40"
-				>
-					<Coffee class="size-5" stroke-width={2.2} aria-hidden="true" />
-					Apóyame
-				</a>
+				<div class="flex flex-col items-start gap-2.5 lg:items-end">
+					<a
+						href={TRANSFERMOVIL_URL}
+						title="Abrir Transfermóvil"
+						aria-label="Apóyame: abrir una transferencia en Transfermóvil"
+						class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-brand-dark transition duration-300 hover:-translate-y-0.5 hover:bg-[#f2c600] hover:shadow-lg hover:shadow-primary/40"
+					>
+						<Coffee class="size-5" stroke-width={2.2} aria-hidden="true" />
+						Apóyame
+					</a>
+					<p class="max-w-56 text-xs leading-5 text-muted lg:text-right">
+						Tírame el salve con una transferencia por Transfermóvil
+					</p>
+				</div>
 			</div>
 		</div>
 	</div>
