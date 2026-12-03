@@ -1,7 +1,8 @@
 ---
 import { CalendarCheck, Sun } from 'lucide-astro';
+import { BASE_PATH } from '../config';
 
-const captura = encodeURI('/capturas/Bandeja principal.png');
+const captura = encodeURI(`${BASE_PATH}/capturas/Bandeja principal.png`);
 ---
 
 <div class="relative isolate mx-auto w-full max-w-[23rem]" aria-hidden="true">

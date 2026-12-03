@@ -1,5 +1,6 @@
 ---
 import { Inbox, Maximize2, Settings, Tags, Users, Wrench } from 'lucide-astro';
+import { BASE_PATH } from '../config';
 
 const icons = {
 	inbox: Inbox,
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { image, title, text, icon } = Astro.props;
-const src = encodeURI(`/capturas/${image}`);
+const src = encodeURI(`${BASE_PATH}/capturas/${image}`);
 const Icon = icons[icon];
 ---
 

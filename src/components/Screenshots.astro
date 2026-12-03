@@ -1,6 +1,6 @@
 ---
 import { CalendarClock, Download, MoveHorizontal, Smartphone, Sun } from 'lucide-astro';
-import { DOWNLOAD_URL } from '../config';
+import { BASE_PATH, DOWNLOAD_URL } from '../config';
 import ScreenshotCard from './ScreenshotCard.astro';
 
 const principales = [
@@ -40,7 +40,7 @@ const secundarias = [
 ];
 
 const opciones = ['Reprogramar', 'Cancelar', 'Completar', 'OMSAnd', 'SMS', 'WhatsApp'];
-const capturaOpciones = encodeURI('/capturas/Mantenimiento y opciones.png');
+const capturaOpciones = encodeURI(`${BASE_PATH}/capturas/Mantenimiento y opciones.png`);
 ---
 
 <section id="capturas" class="relative pb-24 sm:pb-32">

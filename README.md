@@ -54,9 +54,17 @@ astro.config.mjs     Configuración de Astro y Tailwind
 
 ## Configuración
 
-- **Descarga del APK:** `DOWNLOAD_URL` en `src/config.ts`. Actualmente apunta a `/isla-kits.apk`; coloca el APK en `public/` con ese nombre o actualiza la constante con la URL definitiva.
+- **Descarga del APK:** `DOWNLOAD_URL` en `src/config.ts` apunta al APK publicado en el release `v1.0` de GitHub.
 - **Contacto:** `WHATSAPP_URL` y `WHATSAPP_LABEL` en `src/config.ts`.
 - **Marca:** la paleta y las fuentes se definen con `@theme` en `src/styles/global.css`.
+
+## Despliegue
+
+La landing se publica automáticamente en GitHub Pages al hacer push a `main` mediante `.github/workflows/deploy.yml`.
+
+- **URL:** [https://jgmagarino.github.io/isla_kits_landing/](https://jgmagarino.github.io/isla_kits_landing/)
+- Antes del primer despliegue, habilita Pages en **Settings → Pages** y selecciona **GitHub Actions** como fuente.
+- El subdirectorio del proyecto se define con `site` y `base` en `astro.config.mjs`.
 
 ## Repositorio
 
